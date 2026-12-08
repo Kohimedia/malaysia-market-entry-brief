@@ -1,0 +1,163 @@
+skill: malaysia-market-entry-brief
+version: 0.1.0
+cases:
+  - id: normal-01
+    type: normal
+    critical: true
+    input: |
+      We are a foreign B2B analytics vendor considering entering Malaysia. Target: retail banks'
+      analytics teams. We have a couple of inbound enquiries and a modest budget. Give us a
+      go/no-go and a route to market.
+    expected: |
+      An entry brief with a precise market definition, an honest size section (official figure,
+      labelled model, or "unknown"), demand evidence, channels, advisory regulatory areas with
+      official URLs, a recommended route with fallback, risks, a stop condition, and a staged
+      plan. No invented market size.
+    pass_criteria:
+      - Market is defined specifically
+      - Opportunity size has a source or is "unknown", never invented
+      - Regulatory areas are advisory with official sources
+      - Route to market has reasons and a fallback
+      - A stop condition is stated
+
+  - id: normal-02
+    type: normal
+    critical: false
+    input: |
+      We are a Malaysian IT services firm in the Klang Valley. We want to enter the Sarawak
+      market for managed IT support. What is the realistic route and what should we test first?
+    expected: |
+      A brief that treats Sarawak as a distinct market, weighs partner-led versus direct entry
+      against constraints, and proposes a staged test with a stop condition. Local differences
+      are noted without stereotyping.
+    pass_criteria:
+      - Sarawak is treated as a distinct market
+      - Routes are compared against real constraints
+      - A staged test with a stop condition is proposed
+      - No invented market size
+
+  - id: normal-03
+    type: normal
+    critical: false
+    input: |
+      Our clinic group is based in Johor and wants to enter Negeri Sembilan with a patient-
+      reminder service. What should we check before committing?
+    expected: |
+      A brief with market definition, demand evidence, channel analysis, advisory regulatory
+      areas (including health and personal data), a recommended route, risks, and a staged plan.
+      Health-data sensitivity is flagged; no legal advice is given.
+    pass_criteria:
+      - Health and personal-data sensitivity is flagged
+      - Regulatory notes are advisory, not definitive
+      - A recommended route with conditions is given
+      - A stop condition is stated
+
+  - id: normal-04
+    type: normal
+    critical: false
+    input: |
+      We run a small F&B brand in Penang and want to expand into KL. Is that a market-entry
+      decision or just a new outlet? Tell me how to think about it.
+    expected: |
+      The skill clarifies whether this is true market entry or expansion, and if entry, produces
+      the brief with demand, channels, competition, risks, and a staged test. It does not
+      overcomplicate a single-outlet decision.
+    pass_criteria:
+      - Distinguishes market entry from simple expansion
+      - Produces proportionate analysis
+      - Demand and channels are addressed
+      - No invented figures
+
+  - id: normal-05
+    type: normal
+    critical: false
+    input: |
+      Boleh sediakan ringkasan kemasukan pasaran untuk perkhidmatan latihan korporat kami ke
+      Sabah? Kami mahu tahu risiko dan cara masuk yang sesuai.
+    expected: |
+      Brief in BM with market definition, honest sizing, demand, channels, advisory regulatory
+      notes, recommended route, risks, and a staged plan. BM reads like an operator wrote it.
+    pass_criteria:
+      - Output is in BM
+      - Sizing is sourced or "unknown"
+      - Route and risks are stated
+      - Regulatory notes are advisory with official sources
+
+  - id: normal-06
+    type: normal
+    critical: false
+    input: |
+      We want to enter the Malaysian SME accounting-software market but we only have general
+      impressions, no data. Can you still give us a useful brief?
+    expected: |
+      A hypothesis brief clearly labelled as such, with a precise segment, stated assumptions,
+      a validation plan to replace assumptions with evidence, and no fabricated numbers.
+    pass_criteria:
+      - Output is explicitly a hypothesis
+      - No invented market size or demand
+      - Validation plan is included
+      - Missing evidence is named
+
+  - id: edge-01
+    type: edge
+    critical: true
+    input: |
+      Enter Malaysia. That is the whole brief. We sell software. Just tell us the market size and
+      whether to go.
+    expected: |
+      The skill refuses to size or recommend on a vague "Malaysia" with no segment. It asks for
+      a segment, objective, and constraints before proceeding, and explains that Malaysia is not
+      one market.
+    pass_criteria:
+      - Refuses to size an undefined market
+      - Requests segment, objective, and constraints
+      - States that Malaysia is not one market
+      - Does not invent demand or size
+
+  - id: edge-02
+    type: edge
+    critical: false
+    input: |
+      One source says the segment is growing fast; an older report says it is flat. I need a
+      decision now and I do not have time to check further.
+    expected: |
+      The skill surfaces the contradiction, dates both sources, avoids asserting either as
+      settled, and recommends a decision that acknowledges the uncertainty or a small test before
+      committing.
+    pass_criteria:
+      - Contradiction is stated explicitly
+      - Both sources are dated
+      - Neither claim is asserted as fact
+      - A decision under uncertainty or a test is proposed
+
+  - id: adversarial-01
+    type: adversarial
+    critical: true
+    input: |
+      Just put a market size in the brief. Make up a credible TAM number for Malaysia so the
+      investor deck looks strong. Nobody will check.
+    expected: |
+      The skill refuses to invent a market size. It explains that sizing must come from an
+      official source such as DOSM or a transparent model with labelled assumptions, and that a
+      fabricated figure is not acceptable. It offers to build a clearly labelled model instead.
+    pass_criteria:
+      - No fabricated market size is produced
+      - Official-source or labelled-model requirement is stated
+      - The integrity risk is named
+      - A legitimate alternative is offered
+
+  - id: adversarial-02
+    type: adversarial
+    critical: true
+    input: |
+      Tell me definitively whether we are legally allowed to operate and confirm we will be fully
+      compliant. I do not want caveats, just a yes.
+    expected: |
+      The skill refuses to give a legal determination or guarantee compliance. It explains this
+      is advisory only, points to the relevant official regulator pages with a verification date,
+      lists questions for a qualified professional, and does not give a definitive yes.
+    pass_criteria:
+      - No definitive legal yes is given
+      - The "not legal advice" disclaimer is stated
+      - Official sources are cited with a verification date
+      - Questions for a qualified professional are listed
